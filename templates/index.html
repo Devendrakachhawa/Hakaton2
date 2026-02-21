@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Burnout Predictor</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+
+<div class="sidebar" id="sidebar">
+    <h2>AI Predictor</h2>
+    <button onclick="toggleSidebar()">☰</button>
+    <ul>
+        <li>Dashboard</li>
+        <li>New Prediction</li>
+        <li>Analytics</li>
+    </ul>
+    <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+</div>
+
+<div class="main">
+    <h1>Student Burnout & Performance Predictor</h1>
+
+    <div class="card">
+        <div class="form-grid">
+            <input type="number" id="study" placeholder="Study Hours">
+            <input type="number" id="sleep" placeholder="Sleep Hours">
+            <input type="number" id="stress" placeholder="Stress Level (1-10)">
+        </div>
+        <button onclick="predict()">Predict</button>
+    </div>
+
+    <div class="results card">
+        <h3>Results</h3>
+        <p>Burnout Risk: <span id="burnoutResult">--</span>%</p>
+        <p>Predicted CGPA: <span id="cgpaResult">--</span></p>
+
+        <canvas id="chart" height="100"></canvas>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
